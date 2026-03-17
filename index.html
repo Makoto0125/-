@@ -9,17 +9,18 @@
 body{font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Yu Gothic UI',sans-serif;background:#f5f4f0;min-height:100vh;color:#1a1a1a}
 .header{background:#fff;border-bottom:1px solid #e5e3dc;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
 .header-left{display:flex;align-items:center;gap:12px}
-.logo{font-size:17px;font-weight:600;color:#1a1a1a;letter-spacing:-0.3px}
+.logo{font-size:17px;font-weight:600;color:#1a1a1a}
 .logo span{color:#2563a8}
 .month-selector{display:flex;align-items:center;gap:6px}
 .month-btn{width:28px;height:28px;border:1px solid #d0cec6;border-radius:6px;background:#fff;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;color:#555;transition:all .15s}
-.month-btn:hover{background:#f0ede6;border-color:#aaa}
-.month-label{font-size:14px;font-weight:600;min-width:80px;text-align:center;color:#1a1a1a}
+.month-btn:hover{background:#f0ede6}
+.month-label{font-size:14px;font-weight:600;min-width:80px;text-align:center}
 .header-right{display:flex;gap:8px;align-items:center}
 .btn{padding:7px 14px;border-radius:7px;font-size:13px;cursor:pointer;border:1px solid #d0cec6;background:#fff;color:#1a1a1a;transition:all .15s;font-weight:500}
 .btn:hover{background:#f0ede6}
+.btn:disabled{opacity:.5;cursor:not-allowed}
 .btn-primary{background:#2563a8;color:#fff;border-color:#2563a8}
-.btn-primary:hover{background:#1d4f8a}
+.btn-primary:hover:not(:disabled){background:#1d4f8a}
 .btn-green{background:#2d7a3a;color:#fff;border-color:#2d7a3a}
 .btn-green:hover{background:#1f5a29}
 .btn-sm{font-size:12px;padding:4px 10px}
@@ -31,36 +32,65 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Yu Gothic UI'
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
 .stat{background:#fff;border:1px solid #e5e3dc;border-radius:10px;padding:12px 16px}
 .stat-label{font-size:11px;color:#888;margin-bottom:5px}
-.stat-value{font-size:20px;font-weight:600;color:#1a1a1a}
+.stat-value{font-size:20px;font-weight:600}
 .card{background:#fff;border:1px solid #e5e3dc;border-radius:10px;padding:18px;margin-bottom:16px}
 .card-title{font-size:14px;font-weight:600;margin-bottom:14px;color:#333}
 .upload-zone{border:2px dashed #c8c5bc;border-radius:10px;padding:36px 24px;text-align:center;cursor:pointer;transition:all .15s}
-.upload-zone:hover{border-color:#2563a8;background:#f0f5fc}
+.upload-zone:hover,.upload-zone.drag-over{border-color:#2563a8;background:#f0f5fc}
 .upload-icon{width:42px;height:42px;background:#e8f0fb;border-radius:10px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
 .upload-icon svg{width:22px;height:22px;stroke:#2563a8;fill:none}
 .upload-title{font-size:15px;font-weight:600;margin-bottom:5px}
 .upload-sub{font-size:13px;color:#888}
 #file-input{display:none}
-.file-preview{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#f5f4f0;border-radius:8px;margin-top:10px}
-.file-icon{width:34px;height:34px;background:#fee2e2;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
-.file-info{flex:1;min-width:0}
-.file-name{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.file-size{font-size:11px;color:#888}
-.ai-box{background:#f5f4f0;border-radius:8px;padding:14px;margin-top:12px}
+.queue-header{display:flex;align-items:center;justify-content:space-between;margin:16px 0 8px}
+.queue-title{font-size:13px;font-weight:600;color:#555}
+.queue-actions{display:flex;gap:6px}
+.queue-list{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.queue-item{display:flex;align-items:center;gap:10px;padding:9px 12px;background:#f5f4f0;border-radius:8px;border:1px solid #e5e3dc;transition:all .15s}
+.queue-item.active{background:#e8f0fb;border-color:#b8cff0}
+.queue-item.done{opacity:.65}
+.queue-item.error{background:#fef2f2;border-color:#f5c0c0}
+.q-icon{width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.q-icon.pdf{background:#fee2e2}
+.q-icon.img{background:#e8f0fb}
+.q-info{flex:1;min-width:0}
+.q-name{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q-sub{font-size:11px;margin-top:2px}
+.q-sub.wait{color:#888}.q-sub.run{color:#2563a8}.q-sub.done{color:#2d7a3a}.q-sub.err{color:#c0392b}
+.q-badge{font-size:11px;padding:2px 7px;border-radius:4px;font-weight:500;white-space:nowrap;flex-shrink:0}
+.q-badge.wait{background:#eee;color:#888}.q-badge.run{background:#e8f0fb;color:#2563a8}
+.q-badge.done{background:#e8f8ee;color:#2d7a3a}.q-badge.err{background:#fef2f2;color:#c0392b}
+.q-del{cursor:pointer;color:#ccc;font-size:16px;line-height:1;flex-shrink:0;padding:2px 4px}
+.q-del:hover{color:#c0392b}
+.batch-bar{background:#f0f5fc;border:1px solid #c8d8f0;border-radius:8px;padding:10px 14px;margin-bottom:12px}
+.batch-info{font-size:13px;color:#333;margin-bottom:5px}
+.batch-info strong{font-weight:600;color:#2563a8}
+.batch-progress{height:4px;background:#d0ddf0;border-radius:2px;overflow:hidden}
+.batch-progress-bar{height:100%;background:#2563a8;border-radius:2px;transition:width .4s}
+.extract-panel{background:#f5f4f0;border-radius:8px;padding:16px;margin-top:12px}
+.extract-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.extract-title{font-size:13px;font-weight:600;color:#333;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:8px}
+.extract-nav{font-size:12px;color:#888;white-space:nowrap}
 .ai-status{font-size:13px;color:#666;display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .dot{width:7px;height:7px;border-radius:50%;background:#2d7a3a;flex-shrink:0}
 .dot.spin{background:#2563a8;animation:pulse 1s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-.progress{height:3px;background:#e0ddd6;border-radius:2px;overflow:hidden}
+.progress{height:3px;background:#e0ddd6;border-radius:2px;overflow:hidden;margin-bottom:10px}
 .progress-bar{height:100%;background:#2563a8;transition:width .3s}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .fg-full{grid-column:1/-1}
 .form-group{display:flex;flex-direction:column;gap:5px}
 .form-label{font-size:12px;color:#666;font-weight:500}
 .req{color:#c0392b}
 .form-input{padding:7px 10px;border:1px solid #d0cec6;border-radius:7px;font-size:13px;background:#fff;color:#1a1a1a;transition:border .15s}
 .form-input:focus{outline:none;border-color:#2563a8}
-.action-row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.slabel{border-radius:7px;padding:8px 12px;margin-bottom:10px;font-size:12px;font-weight:600}
+.slabel-blue{background:#e8f0fb;color:#1d4f8a}
+.slabel-yellow{background:#fef9ec;color:#92400e;margin-top:12px}
+.action-row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.search-row{display:flex;gap:8px;margin-bottom:12px}
+.search-input{flex:1;padding:7px 10px;border:1px solid #d0cec6;border-radius:7px;font-size:13px;background:#fff;color:#1a1a1a}
+.search-input:focus{outline:none;border-color:#2563a8}
 .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table{width:100%;border-collapse:collapse;font-size:12px;min-width:900px}
 th{text-align:left;padding:8px 10px;background:#f5f4f0;color:#666;font-weight:600;border-bottom:1px solid #e5e3dc;white-space:nowrap;font-size:11px}
@@ -70,18 +100,12 @@ tr:hover td{background:#faf9f6}
 .badge-buy{background:#e8f0fb;color:#1d4f8a}
 .badge-sell{background:#fef3c7;color:#92400e}
 .empty{text-align:center;padding:40px;color:#aaa;font-size:14px}
-.search-row{display:flex;gap:8px;margin-bottom:12px}
-.search-input{flex:1;padding:7px 10px;border:1px solid #d0cec6;border-radius:7px;font-size:13px;background:#fff;color:#1a1a1a}
-.search-input:focus{outline:none;border-color:#2563a8}
-.hidden{display:none!important}
-.api-tip{font-size:12px;color:#888;margin-top:6px;line-height:1.6}
-.section-label{border-radius:7px;padding:10px 12px;margin-bottom:12px;font-size:12px;font-weight:600}
-.section-blue{background:#e8f0fb;color:#1d4f8a}
-.section-yellow{background:#fef9ec;color:#92400e;margin-top:14px}
 .guide-box{background:#f0f5fc;border:1px solid #c8d8f0;border-radius:10px;padding:18px;margin-bottom:16px;font-size:13px;line-height:1.8;color:#333}
 .guide-box h3{font-size:14px;font-weight:600;color:#2563a8;margin-bottom:10px}
 .guide-step{display:flex;gap:10px;margin-bottom:8px;align-items:flex-start}
 .step-num{width:22px;height:22px;border-radius:50%;background:#2563a8;color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.api-tip{font-size:12px;color:#888;margin-top:6px;line-height:1.6}
+.hidden{display:none!important}
 </style>
 </head>
 <body>
@@ -91,7 +115,7 @@ tr:hover td{background:#faf9f6}
     <div class="logo">古物<span>台帳</span></div>
     <div class="month-selector">
       <button class="month-btn" onclick="changeMonth(-1)">&#8249;</button>
-      <div class="month-label" id="month-label">2025年1月</div>
+      <div class="month-label" id="month-label"></div>
       <button class="month-btn" onclick="changeMonth(1)">&#8250;</button>
     </div>
   </div>
@@ -119,57 +143,67 @@ tr:hover td{background:#faf9f6}
   <!-- PDF取込 -->
   <div id="tab-upload">
     <div class="card">
-      <div class="card-title">PDFまたは画像をアップロード</div>
+      <div class="card-title">PDFまたは画像を一括アップロード</div>
       <div class="upload-zone" id="drop-zone" onclick="document.getElementById('file-input').click()">
         <div class="upload-icon">
           <svg viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0 3 3m-3-3-3 3M6.75 19.5a4.5 4.5 0 0 1-1.41-8.775 5.25 5.25 0 0 1 10.233-2.33 3 3 0 0 1 3.758 3.848A3.752 3.752 0 0 1 18 19.5H6.75Z"/></svg>
         </div>
         <div class="upload-title">クリックまたはドラッグ＆ドロップ</div>
-        <div class="upload-sub">領収書・取引画面スクリーンショット・PDF など</div>
+        <div class="upload-sub">複数ファイル同時OK ／ PDF・画像（領収書・スクリーンショットなど）</div>
       </div>
-      <input type="file" id="file-input" accept=".pdf,image/*">
-      <div id="file-preview-area"></div>
-      <div id="ai-area" class="hidden">
-        <div class="ai-box">
-          <div class="ai-status"><div class="dot spin" id="ai-dot"></div><span id="ai-status-text">AIが解析中...</span></div>
-          <div class="progress"><div class="progress-bar" id="progress-bar" style="width:0%"></div></div>
-          <div id="extracted-form" class="hidden">
-            <div style="font-size:12px;color:#888;margin:12px 0 10px">抽出結果を確認・修正してから登録してください</div>
-            <div class="section-label section-blue">受入（仕入れ）情報</div>
-            <div class="form-grid">
-              <div class="form-group"><label class="form-label">受入年月日 <span class="req">*</span></label><input type="date" class="form-input" id="e-date"></div>
-              <div class="form-group"><label class="form-label">受入区別</label>
-                <select class="form-input" id="e-kubetsu">
-                  <option>古物商の購入</option><option>一般からの購入</option><option>交換</option><option>委託</option><option>その他</option>
-                </select>
-              </div>
-              <div class="form-group fg-full"><label class="form-label">品目 <span class="req">*</span></label><input type="text" class="form-input" id="e-item"></div>
-              <div class="form-group"><label class="form-label">数量</label><input type="number" class="form-input" id="e-qty" value="1" min="1"></div>
-              <div class="form-group"><label class="form-label">代価（円）</label><input type="number" class="form-input" id="e-price"></div>
-              <div class="form-group"><label class="form-label">住所（仕入れ先プラットフォーム）</label><input type="text" class="form-input" id="e-address" placeholder="例：メルカリ / ヤフーフリマ"></div>
-              <div class="form-group"><label class="form-label">氏名（ショップ名・アカウント名）</label><input type="text" class="form-input" id="e-name" placeholder="例：YM / すぎさん"></div>
-            </div>
-            <div class="section-label section-yellow">払出（販売）情報　※販売済みの場合のみ</div>
-            <div class="form-grid">
-              <div class="form-group"><label class="form-label">払出区別</label>
-                <select class="form-input" id="e-pay-kubetsu">
-                  <option value="">（未販売）</option><option>古物商への売却</option><option>一般への売却</option><option>交換</option>
-                </select>
-              </div>
-              <div class="form-group"><label class="form-label">取引種別</label>
-                <select class="form-input" id="e-torihiki">
-                  <option value="">—</option><option>対面取引</option><option>非対面取引</option>
-                </select>
-              </div>
-              <div class="form-group"><label class="form-label">払出年月日</label><input type="date" class="form-input" id="e-pay-date"></div>
-              <div class="form-group"><label class="form-label">売上（円）</label><input type="number" class="form-input" id="e-sell-price"></div>
-              <div class="form-group"><label class="form-label">払出氏名</label><input type="text" class="form-input" id="e-pay-name"></div>
-              <div class="form-group"><label class="form-label">払出住所</label><input type="text" class="form-input" id="e-pay-address"></div>
-            </div>
-            <div class="action-row">
-              <button class="btn" onclick="cancelExtract()">キャンセル</button>
-              <button class="btn btn-primary" onclick="confirmEntry()">台帳に追加</button>
-            </div>
+      <input type="file" id="file-input" accept=".pdf,image/*" multiple>
+
+      <!-- キュー -->
+      <div id="queue-area" class="hidden">
+        <div class="queue-header">
+          <div class="queue-title" id="queue-title"></div>
+          <div class="queue-actions">
+            <button class="btn btn-sm" onclick="clearDone()">完了済みを消す</button>
+            <button class="btn btn-primary btn-sm" id="start-btn" onclick="startAll()">一括AI抽出開始</button>
+          </div>
+        </div>
+        <div class="batch-bar hidden" id="batch-bar">
+          <div class="batch-info"><strong id="batch-cur">0</strong> / <span id="batch-tot">0</span> ファイル処理済</div>
+          <div class="batch-progress"><div class="batch-progress-bar" id="batch-pb" style="width:0%"></div></div>
+        </div>
+        <div class="queue-list" id="queue-list"></div>
+      </div>
+
+      <!-- 抽出フォーム -->
+      <div id="extract-panel" class="extract-panel hidden">
+        <div class="extract-header">
+          <div class="extract-title" id="extract-title"></div>
+          <div class="extract-nav" id="extract-nav"></div>
+        </div>
+        <div class="ai-status"><div class="dot spin" id="ai-dot"></div><span id="ai-txt">解析中...</span></div>
+        <div class="progress"><div class="progress-bar" id="prog-bar" style="width:0%"></div></div>
+        <div id="ex-form" class="hidden">
+          <div style="font-size:12px;color:#888;margin-bottom:10px">内容を確認・修正してから登録してください</div>
+          <div class="slabel slabel-blue">受入（仕入れ）情報</div>
+          <div class="form-grid">
+            <div class="form-group"><label class="form-label">受入年月日 <span class="req">*</span></label><input type="date" class="form-input" id="e-date"></div>
+            <div class="form-group"><label class="form-label">受入区別</label>
+              <select class="form-input" id="e-kub"><option>古物商の購入</option><option>一般からの購入</option><option>交換</option><option>委託</option><option>その他</option></select></div>
+            <div class="form-group fg-full"><label class="form-label">品目 <span class="req">*</span></label><input type="text" class="form-input" id="e-item"></div>
+            <div class="form-group"><label class="form-label">数量</label><input type="number" class="form-input" id="e-qty" value="1" min="1"></div>
+            <div class="form-group"><label class="form-label">代価（円）</label><input type="number" class="form-input" id="e-price"></div>
+            <div class="form-group"><label class="form-label">住所（仕入れ先プラットフォーム）</label><input type="text" class="form-input" id="e-addr" placeholder="例：メルカリ / ヤフーフリマ"></div>
+            <div class="form-group"><label class="form-label">氏名（ショップ名・アカウント名）</label><input type="text" class="form-input" id="e-name" placeholder="例：YM / すぎさん"></div>
+          </div>
+          <div class="slabel slabel-yellow">払出（販売）情報　※販売済みの場合のみ</div>
+          <div class="form-grid">
+            <div class="form-group"><label class="form-label">払出区別</label>
+              <select class="form-input" id="e-pkub"><option value="">（未販売）</option><option>古物商への売却</option><option>一般への売却</option><option>交換</option></select></div>
+            <div class="form-group"><label class="form-label">取引種別</label>
+              <select class="form-input" id="e-tor"><option value="">—</option><option>対面取引</option><option>非対面取引</option></select></div>
+            <div class="form-group"><label class="form-label">払出年月日</label><input type="date" class="form-input" id="e-pdate"></div>
+            <div class="form-group"><label class="form-label">売上（円）</label><input type="number" class="form-input" id="e-sprice"></div>
+            <div class="form-group"><label class="form-label">払出氏名</label><input type="text" class="form-input" id="e-pname"></div>
+            <div class="form-group"><label class="form-label">払出住所</label><input type="text" class="form-input" id="e-paddr"></div>
+          </div>
+          <div class="action-row">
+            <button class="btn" onclick="skipEntry()">スキップ</button>
+            <button class="btn btn-primary" onclick="confirmEntry()">台帳に追加 →</button>
           </div>
         </div>
       </div>
@@ -185,21 +219,16 @@ tr:hover td{background:#faf9f6}
       <div class="search-row">
         <input type="text" class="search-input" id="search-input" placeholder="品目・氏名・プラットフォームで検索..." oninput="renderTable()">
         <select class="form-input" style="width:130px" id="type-filter" onchange="renderTable()">
-          <option value="">すべて</option>
-          <option value="受入">受入のみ</option>
-          <option value="払出">払出あり</option>
+          <option value="">すべて</option><option value="受入">受入のみ</option><option value="払出">払出あり</option>
         </select>
       </div>
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>受入年月日</th><th>受入区別</th><th>受入品目</th><th>数量</th><th>代価（円）</th>
-              <th>住所（仕入先）</th><th>氏名</th>
-              <th>払出区別</th><th>取引種別</th><th>払出年月日</th><th>売上（円）</th><th>払出氏名</th><th>払出住所</th>
-              <th></th>
-            </tr>
-          </thead>
+          <thead><tr>
+            <th>受入年月日</th><th>受入区別</th><th>受入品目</th><th>数量</th><th>代価（円）</th>
+            <th>住所（仕入先）</th><th>氏名</th><th>払出区別</th><th>取引種別</th>
+            <th>払出年月日</th><th>売上（円）</th><th>払出氏名</th><th>払出住所</th><th></th>
+          </tr></thead>
           <tbody id="ledger-body"></tbody>
         </table>
       </div>
@@ -210,36 +239,27 @@ tr:hover td{background:#faf9f6}
   <div id="tab-manual" class="hidden">
     <div class="card">
       <div class="card-title">手動入力</div>
-      <div class="section-label section-blue">受入（仕入れ）情報</div>
+      <div class="slabel slabel-blue">受入（仕入れ）情報</div>
       <div class="form-grid">
         <div class="form-group"><label class="form-label">受入年月日 <span class="req">*</span></label><input type="date" class="form-input" id="m-date"></div>
         <div class="form-group"><label class="form-label">受入区別</label>
-          <select class="form-input" id="m-kubetsu">
-            <option>古物商の購入</option><option>一般からの購入</option><option>交換</option><option>委託</option><option>その他</option>
-          </select>
-        </div>
+          <select class="form-input" id="m-kub"><option>古物商の購入</option><option>一般からの購入</option><option>交換</option><option>委託</option><option>その他</option></select></div>
         <div class="form-group fg-full"><label class="form-label">品目 <span class="req">*</span></label><input type="text" class="form-input" id="m-item" placeholder="例：ペンドルトン マグカップ 4個セット"></div>
         <div class="form-group"><label class="form-label">数量</label><input type="number" class="form-input" id="m-qty" value="1" min="1"></div>
         <div class="form-group"><label class="form-label">代価（円）</label><input type="number" class="form-input" id="m-price" placeholder="0"></div>
-        <div class="form-group"><label class="form-label">住所（仕入れ先プラットフォーム）</label><input type="text" class="form-input" id="m-address" placeholder="例：メルカリ / ヤフーフリマ / Amazon"></div>
+        <div class="form-group"><label class="form-label">住所（仕入れ先プラットフォーム）</label><input type="text" class="form-input" id="m-addr" placeholder="例：メルカリ / ヤフーフリマ / Amazon"></div>
         <div class="form-group"><label class="form-label">氏名（ショップ名・アカウント名）</label><input type="text" class="form-input" id="m-name" placeholder="例：YM / すぎさん"></div>
       </div>
-      <div class="section-label section-yellow">払出（販売）情報　※販売済みの場合のみ入力</div>
+      <div class="slabel slabel-yellow">払出（販売）情報　※販売済みの場合のみ</div>
       <div class="form-grid">
         <div class="form-group"><label class="form-label">払出区別</label>
-          <select class="form-input" id="m-pay-kubetsu">
-            <option value="">（未販売）</option><option>古物商への売却</option><option>一般への売却</option><option>交換</option>
-          </select>
-        </div>
+          <select class="form-input" id="m-pkub"><option value="">（未販売）</option><option>古物商への売却</option><option>一般への売却</option><option>交換</option></select></div>
         <div class="form-group"><label class="form-label">取引種別</label>
-          <select class="form-input" id="m-torihiki">
-            <option value="">—</option><option>対面取引</option><option>非対面取引</option>
-          </select>
-        </div>
-        <div class="form-group"><label class="form-label">払出年月日</label><input type="date" class="form-input" id="m-pay-date"></div>
-        <div class="form-group"><label class="form-label">売上（円）</label><input type="number" class="form-input" id="m-sell-price"></div>
-        <div class="form-group"><label class="form-label">払出氏名</label><input type="text" class="form-input" id="m-pay-name"></div>
-        <div class="form-group"><label class="form-label">払出住所</label><input type="text" class="form-input" id="m-pay-address"></div>
+          <select class="form-input" id="m-tor"><option value="">—</option><option>対面取引</option><option>非対面取引</option></select></div>
+        <div class="form-group"><label class="form-label">払出年月日</label><input type="date" class="form-input" id="m-pdate"></div>
+        <div class="form-group"><label class="form-label">売上（円）</label><input type="number" class="form-input" id="m-sprice"></div>
+        <div class="form-group"><label class="form-label">払出氏名</label><input type="text" class="form-input" id="m-pname"></div>
+        <div class="form-group"><label class="form-label">払出住所</label><input type="text" class="form-input" id="m-paddr"></div>
       </div>
       <div class="action-row"><button class="btn btn-primary" onclick="addManual()">台帳に追加</button></div>
     </div>
@@ -249,296 +269,334 @@ tr:hover td{background:#faf9f6}
   <div id="tab-settings" class="hidden">
     <div class="guide-box">
       <h3>GitHub Pages での公開手順</h3>
-      <div class="guide-step"><div class="step-num">1</div><div>github.com にログイン → 右上「+」→「New repository」をクリック</div></div>
-      <div class="guide-step"><div class="step-num">2</div><div>Repository name に <strong>kobutsu-daichou</strong> など入力 → 「Public」を選択 → 「Create repository」</div></div>
-      <div class="guide-step"><div class="step-num">3</div><div>「uploading an existing file」をクリック → この <strong>index.html</strong> をドラッグ＆ドロップ → 「Commit changes」</div></div>
-      <div class="guide-step"><div class="step-num">4</div><div>「Settings」タブ → 左メニュー「Pages」→ Branch を <strong>main</strong> に設定して「Save」</div></div>
-      <div class="guide-step"><div class="step-num">5</div><div>数分後に <strong>https://ユーザー名.github.io/kobutsu-daichou/</strong> でアクセス可能に！</div></div>
+      <div class="guide-step"><div class="step-num">1</div><div>github.com にログイン → 右上「+」→「New repository」</div></div>
+      <div class="guide-step"><div class="step-num">2</div><div>名前（例：kobutsu-daichou）→「Public」→「Create repository」</div></div>
+      <div class="guide-step"><div class="step-num">3</div><div>「uploading an existing file」→ index.html をドロップ → 「Commit changes」</div></div>
+      <div class="guide-step"><div class="step-num">4</div><div>「Settings」→「Pages」→ Branch を main → 「Save」</div></div>
+      <div class="guide-step"><div class="step-num">5</div><div>数分後に <strong>https://ユーザー名.github.io/kobutsu-daichou/</strong> で公開！</div></div>
     </div>
     <div class="card">
       <div class="card-title">Anthropic APIキー設定</div>
       <div class="form-group" style="max-width:480px">
         <label class="form-label">APIキー</label>
         <input type="password" class="form-input" id="api-key-input" placeholder="sk-ant-...">
-        <div class="api-tip">
-          &#x26a0;&#xfe0f; このキーはブラウザのメモリ内にのみ保持されます。ページを閉じると消えます。<br>
-          GitHub Pages で公開した場合、使う人それぞれがこの画面でAPIキーを入力してください。<br>
-          AIによる自動抽出を使わない場合（手動入力のみ）、APIキーは不要です。
-        </div>
+        <div class="api-tip">&#x26a0; このキーはブラウザのメモリ内のみに保持されます。ページを閉じると消えます。<br>使う人それぞれがこの画面で入力してください。手動入力のみの場合は不要です。</div>
       </div>
       <div class="action-row" style="justify-content:flex-start;margin-top:10px">
         <button class="btn btn-primary" onclick="saveApiKey()">保存</button>
       </div>
     </div>
   </div>
-
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
-var ledger = [];
-var apiKey = '';
-var pendingFile = null;
-var currentYear, currentMonth;
+var ledger=[], apiKey='', currentYear, currentMonth;
+var queue=[], currentIdx=-1, processing=false, qid=0;
 
 (function(){
-  var now = new Date();
-  currentYear = now.getFullYear();
-  currentMonth = now.getMonth() + 1;
-  document.getElementById('m-date').value = now.toISOString().split('T')[0];
+  var n=new Date();
+  currentYear=n.getFullYear(); currentMonth=n.getMonth()+1;
+  document.getElementById('m-date').value=n.toISOString().split('T')[0];
   updateMonthLabel();
 })();
 
 function updateMonthLabel(){
-  document.getElementById('month-label').textContent = currentYear + '年' + currentMonth + '月';
-  updateStats();
-  renderTable();
+  document.getElementById('month-label').textContent=currentYear+'年'+currentMonth+'月';
+  updateStats(); renderTable();
 }
 function changeMonth(d){
-  currentMonth += d;
-  if(currentMonth > 12){ currentMonth = 1; currentYear++; }
-  if(currentMonth < 1){ currentMonth = 12; currentYear--; }
+  currentMonth+=d;
+  if(currentMonth>12){currentMonth=1;currentYear++;}
+  if(currentMonth<1){currentMonth=12;currentYear--;}
   updateMonthLabel();
 }
-
-function showTab(name, el){
-  ['upload','ledger','manual','settings'].forEach(function(t){ document.getElementById('tab-'+t).classList.add('hidden'); });
-  document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
+function showTab(name,el){
+  ['upload','ledger','manual','settings'].forEach(function(t){document.getElementById('tab-'+t).classList.add('hidden');});
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');});
   document.getElementById('tab-'+name).classList.remove('hidden');
   el.classList.add('active');
 }
 
-var fi = document.getElementById('file-input');
-fi.addEventListener('change', function(e){ if(e.target.files[0]) handleFile(e.target.files[0]); });
-var dz = document.getElementById('drop-zone');
-dz.addEventListener('dragover', function(e){ e.preventDefault(); dz.style.borderColor='#2563a8'; });
-dz.addEventListener('dragleave', function(){ dz.style.borderColor=''; });
-dz.addEventListener('drop', function(e){ e.preventDefault(); dz.style.borderColor=''; if(e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
+// ファイル受け取り
+document.getElementById('file-input').addEventListener('change',function(e){addFiles(Array.from(e.target.files));this.value='';});
+var dz=document.getElementById('drop-zone');
+dz.addEventListener('dragover',function(e){e.preventDefault();dz.classList.add('drag-over');});
+dz.addEventListener('dragleave',function(){dz.classList.remove('drag-over');});
+dz.addEventListener('drop',function(e){e.preventDefault();dz.classList.remove('drag-over');addFiles(Array.from(e.dataTransfer.files));});
 
-function handleFile(file){
-  pendingFile = file;
-  var kb = (file.size/1024).toFixed(1);
-  document.getElementById('file-preview-area').innerHTML =
-    '<div class="file-preview">' +
-    '<div class="file-icon">&#x1f4c4;</div>' +
-    '<div class="file-info"><div class="file-name">' + file.name + '</div><div class="file-size">' + kb + ' KB</div></div>' +
-    '<button class="btn btn-primary btn-sm" onclick="startExtract()">AI抽出開始</button>' +
-    '</div>';
+function addFiles(files){
+  files.forEach(function(f){
+    if(!f.type.match(/pdf|image/))return;
+    queue.push({id:qid++,file:f,status:'wait',extracted:null});
+  });
+  renderQueue();
 }
 
-function startExtract(){
-  if(!apiKey){
-    showTab('settings', document.querySelectorAll('.tab')[3]);
-    alert('設定タブでAPIキーを入力してください');
+function renderQueue(){
+  if(!queue.length){document.getElementById('queue-area').classList.add('hidden');return;}
+  document.getElementById('queue-area').classList.remove('hidden');
+  var wait=queue.filter(function(q){return q.status==='wait';}).length;
+  var done=queue.filter(function(q){return q.status==='done';}).length;
+  var err=queue.filter(function(q){return q.status==='error';}).length;
+  document.getElementById('queue-title').textContent=
+    '取込ファイル '+queue.length+'件（完了 '+done+' / 待機 '+wait+(err?' / エラー '+err:'')+')';
+  var sb=document.getElementById('start-btn');
+  sb.disabled=(processing||wait===0);
+  sb.textContent=processing?'処理中...':(wait?'一括AI抽出開始 ('+wait+'件)':'一括AI抽出開始');
+
+  document.getElementById('queue-list').innerHTML=queue.map(function(item,idx){
+    var isPDF=item.file.type==='application/pdf';
+    var sc={wait:'wait',running:'run',done:'done',error:'err'}[item.status];
+    var sl={wait:'待機中',running:'解析中...',done:'抽出済',error:'エラー'}[item.status];
+    var sub=item.status==='done'&&item.extracted?(item.extracted.item||'品目未取得'):(item.status==='error'?'再度お試しください':sl);
+    return '<div class="queue-item'+(item.status==='running'||idx===currentIdx?' active':'')+(item.status==='done'?' done':'')+(item.status==='error'?' error':'')+'">' +
+      '<div class="q-icon '+(isPDF?'pdf':'img')+'">'+(isPDF?'&#x1f4c4;':'&#x1f5bc;')+'</div>'+
+      '<div class="q-info"><div class="q-name">'+item.file.name+'</div><div class="q-sub '+sc+'">'+sub+'</div></div>'+
+      '<span class="q-badge '+sc+'">'+sl+'</span>'+
+      (item.status==='wait'?'<span class="q-del" onclick="removeQ('+idx+')">&#x2715;</span>':'')+
+      '</div>';
+  }).join('');
+}
+
+function removeQ(idx){queue.splice(idx,1);renderQueue();}
+function clearDone(){
+  queue=queue.filter(function(q){return q.status!=='done';});
+  renderQueue();
+  if(!queue.some(function(q){return q.status==='running';})) document.getElementById('extract-panel').classList.add('hidden');
+}
+
+function startAll(){
+  if(!apiKey){showTab('settings',document.querySelectorAll('.tab')[3]);alert('設定タブでAPIキーを入力してください');return;}
+  processing=true; renderQueue(); updateBatch(); processNext();
+}
+
+function processNext(){
+  var idx=queue.findIndex(function(q){return q.status==='wait';});
+  if(idx===-1){
+    processing=false; renderQueue();
+    document.getElementById('batch-bar').classList.add('hidden');
+    // 確認待ちの先頭を表示
+    var fd=queue.findIndex(function(q){return q.status==='done'&&q.extracted;});
+    if(fd!==-1)showForm(fd);
     return;
   }
-  doExtract();
+  currentIdx=idx; queue[idx].status='running'; renderQueue(); updateBatch();
+  showFormLoading(idx); extractFile(idx);
 }
 
-function saveApiKey(){
-  apiKey = document.getElementById('api-key-input').value.trim();
-  if(apiKey) alert('APIキーを設定しました');
+function updateBatch(){
+  var tot=queue.length;
+  var done=queue.filter(function(q){return q.status==='done'||q.status==='error';}).length;
+  var bar=document.getElementById('batch-bar');
+  if(!processing&&done===tot){bar.classList.add('hidden');return;}
+  bar.classList.remove('hidden');
+  document.getElementById('batch-cur').textContent=done;
+  document.getElementById('batch-tot').textContent=tot;
+  document.getElementById('batch-pb').style.width=Math.round(done/tot*100)+'%';
 }
 
-function doExtract(){
-  document.getElementById('ai-area').classList.remove('hidden');
-  document.getElementById('ai-dot').className = 'dot spin';
-  document.getElementById('ai-status-text').textContent = 'AIが書類を解析中...';
-  document.getElementById('extracted-form').classList.add('hidden');
-  var prog = 0;
-  var pb = document.getElementById('progress-bar');
-  var iv = setInterval(function(){ prog = Math.min(prog + Math.random()*13, 85); pb.style.width = prog + '%'; }, 400);
+function showFormLoading(idx){
+  document.getElementById('extract-panel').classList.remove('hidden');
+  document.getElementById('ex-form').classList.add('hidden');
+  document.getElementById('ai-dot').className='dot spin';
+  document.getElementById('ai-txt').textContent='AIが解析中: '+queue[idx].file.name;
+  document.getElementById('prog-bar').style.width='0%';
+  document.getElementById('extract-title').textContent=queue[idx].file.name;
+  updateNav();
+}
 
-  fileToBase64(pendingFile).then(function(b64){
-    var isPDF = pendingFile.type === 'application/pdf';
-    var mt = isPDF ? 'application/pdf' : pendingFile.type;
-    var today = new Date().toISOString().split('T')[0];
-    var prompt = 'この書類（領収書・取引画面・請求書など）から古物台帳用の情報をJSON形式で抽出してください。\nメルカリ・ヤフーフリマ・ラクマ・Amazonなどのフリマ・EC系の取引が多いです。\n住所欄には実住所でなくプラットフォーム名（例：メルカリ）、氏名欄にはショップ名やアカウント名を入れます。\n\n{\n  "date": "受入年月日 YYYY-MM-DD",\n  "kubetsu": "受入区別（古物商の購入/一般からの購入/交換/委託/その他）",\n  "item": "品目（商品名をできるだけ詳しく）",\n  "quantity": 数量(整数),\n  "price": 代価(整数円),\n  "address": "プラットフォーム名（メルカリ/ヤフーフリマ/Amazon等）",\n  "name": "アカウント名・ショップ名",\n  "payKubetsu": "払出区別またはnull",\n  "torihiki": "対面取引/非対面取引/null",\n  "payDate": "払出年月日 YYYY-MM-DDまたはnull",\n  "sellPrice": 売上金額または0,\n  "payName": "払出氏名またはnull",\n  "payAddress": "払出住所またはnull"\n}\n\nJSONのみ返してください。';
+function updateNav(){
+  var done=queue.filter(function(q){return q.status==='done';}).length;
+  document.getElementById('extract-nav').textContent=done+' / '+queue.length+' 件処理済';
+}
 
-    return fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514',
-        max_tokens: 1000,
-        messages: [{ role: 'user', content: [
-          { type: isPDF ? 'document' : 'image', source: { type: 'base64', media_type: mt, data: b64 } },
-          { type: 'text', text: prompt }
-        ]}]
-      })
+async function extractFile(idx){
+  var item=queue[idx];
+  var prog=0, pb=document.getElementById('prog-bar');
+  var iv=setInterval(function(){prog=Math.min(prog+Math.random()*13,85);pb.style.width=prog+'%';},400);
+  try{
+    var b64=await fileToBase64(item.file);
+    var isPDF=item.file.type==='application/pdf';
+    var mt=isPDF?'application/pdf':item.file.type;
+    var today=new Date().toISOString().split('T')[0];
+    var prompt='この書類（領収書・取引画面・請求書など）から古物台帳用の情報をJSON形式で抽出してください。\nメルカリ・ヤフーフリマ・ラクマ・Amazonなどのフリマ・EC系が多いです。\n住所欄にはプラットフォーム名、氏名欄にはアカウント名を入れます。\n\n{"date":"YYYY-MM-DD","kubetsu":"古物商の購入/一般からの購入/交換/委託/その他","item":"品目","quantity":数量,"price":代価円,"address":"プラットフォーム名","name":"アカウント名","payKubetsu":"払出区別またはnull","torihiki":"対面取引/非対面取引/null","payDate":"YYYY-MM-DDまたはnull","sellPrice":売上または0,"payName":"払出氏名またはnull","payAddress":"払出住所またはnull"}\n\nJSONのみ返してください。';
+    var res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:[
+        {type:isPDF?'document':'image',source:{type:'base64',media_type:mt,data:b64}},
+        {type:'text',text:prompt}
+      ]}]})
     });
-  }).then(function(res){
-    clearInterval(iv); pb.style.width = '100%';
-    if(!res.ok) throw new Error('API Error ' + res.status);
-    return res.json();
-  }).then(function(data){
-    var text = data.content.map(function(c){ return c.text || ''; }).join('');
-    var ex = JSON.parse(text.replace(/```json|```/g,'').trim());
-    var today = new Date().toISOString().split('T')[0];
-    document.getElementById('ai-dot').className = 'dot';
-    document.getElementById('ai-status-text').textContent = '抽出完了 — 内容を確認してください';
-    document.getElementById('e-date').value = ex.date || today;
-    document.getElementById('e-kubetsu').value = ex.kubetsu || '古物商の購入';
-    document.getElementById('e-item').value = ex.item || '';
-    document.getElementById('e-qty').value = ex.quantity || 1;
-    document.getElementById('e-price').value = ex.price || '';
-    document.getElementById('e-address').value = ex.address || '';
-    document.getElementById('e-name').value = ex.name || '';
-    document.getElementById('e-pay-kubetsu').value = ex.payKubetsu || '';
-    document.getElementById('e-torihiki').value = ex.torihiki || '';
-    document.getElementById('e-pay-date').value = ex.payDate || '';
-    document.getElementById('e-sell-price').value = ex.sellPrice || '';
-    document.getElementById('e-pay-name').value = ex.payName || '';
-    document.getElementById('e-pay-address').value = ex.payAddress || '';
-    document.getElementById('extracted-form').classList.remove('hidden');
-  }).catch(function(err){
+    clearInterval(iv); pb.style.width='100%';
+    if(!res.ok)throw new Error('API Error '+res.status);
+    var data=await res.json();
+    var text=data.content.map(function(c){return c.text||'';}).join('');
+    var ex=JSON.parse(text.replace(/```json|```/g,'').trim());
+    ex.date=ex.date||today;
+    queue[idx].status='done'; queue[idx].extracted=ex;
+    renderQueue(); updateBatch(); updateNav();
+    if(currentIdx===idx) showForm(idx);
+    processNext();
+  }catch(err){
     clearInterval(iv);
-    document.getElementById('ai-dot').className = 'dot';
-    document.getElementById('ai-status-text').textContent = 'エラー: ' + err.message;
-  });
+    queue[idx].status='error';
+    document.getElementById('ai-dot').className='dot';
+    document.getElementById('ai-txt').textContent='エラー: '+err.message;
+    renderQueue(); updateBatch();
+    processNext();
+  }
+}
+
+function showForm(idx){
+  currentIdx=idx;
+  var ex=queue[idx].extracted;
+  document.getElementById('extract-panel').classList.remove('hidden');
+  document.getElementById('extract-title').textContent=queue[idx].file.name;
+  document.getElementById('ai-dot').className='dot';
+  document.getElementById('ai-txt').textContent='抽出完了 — 内容を確認してください';
+  document.getElementById('prog-bar').style.width='100%';
+  document.getElementById('e-date').value=ex.date||new Date().toISOString().split('T')[0];
+  document.getElementById('e-kub').value=ex.kubetsu||'古物商の購入';
+  document.getElementById('e-item').value=ex.item||'';
+  document.getElementById('e-qty').value=ex.quantity||1;
+  document.getElementById('e-price').value=ex.price||'';
+  document.getElementById('e-addr').value=ex.address||'';
+  document.getElementById('e-name').value=ex.name||'';
+  document.getElementById('e-pkub').value=ex.payKubetsu||'';
+  document.getElementById('e-tor').value=ex.torihiki||'';
+  document.getElementById('e-pdate').value=ex.payDate||'';
+  document.getElementById('e-sprice').value=ex.sellPrice||'';
+  document.getElementById('e-pname').value=ex.payName||'';
+  document.getElementById('e-paddr').value=ex.payAddress||'';
+  document.getElementById('ex-form').classList.remove('hidden');
+  updateNav();
 }
 
 function confirmEntry(){
-  var entry = {
-    date: document.getElementById('e-date').value,
-    kubetsu: document.getElementById('e-kubetsu').value,
-    item: document.getElementById('e-item').value,
-    qty: parseInt(document.getElementById('e-qty').value) || 1,
-    price: parseInt(document.getElementById('e-price').value) || 0,
-    address: document.getElementById('e-address').value,
-    name: document.getElementById('e-name').value,
-    payKubetsu: document.getElementById('e-pay-kubetsu').value,
-    torihiki: document.getElementById('e-torihiki').value,
-    payDate: document.getElementById('e-pay-date').value,
-    sellPrice: parseInt(document.getElementById('e-sell-price').value) || 0,
-    payName: document.getElementById('e-pay-name').value,
-    payAddress: document.getElementById('e-pay-address').value
-  };
-  if(!entry.item){ alert('品目を入力してください'); return; }
-  ledger.push(entry);
-  updateStats();
-  cancelExtract();
-  showTab('ledger', document.querySelectorAll('.tab')[1]);
+  var item=document.getElementById('e-item').value.trim();
+  if(!item){alert('品目を入力してください');return;}
+  ledger.push({
+    date:document.getElementById('e-date').value,
+    kubetsu:document.getElementById('e-kub').value,
+    item:item,
+    qty:parseInt(document.getElementById('e-qty').value)||1,
+    price:parseInt(document.getElementById('e-price').value)||0,
+    address:document.getElementById('e-addr').value,
+    name:document.getElementById('e-name').value,
+    payKubetsu:document.getElementById('e-pkub').value,
+    torihiki:document.getElementById('e-tor').value,
+    payDate:document.getElementById('e-pdate').value,
+    sellPrice:parseInt(document.getElementById('e-sprice').value)||0,
+    payName:document.getElementById('e-pname').value,
+    payAddress:document.getElementById('e-paddr').value
+  });
+  updateStats(); renderTable(); goNext();
 }
+function skipEntry(){goNext();}
 
-function cancelExtract(){
-  document.getElementById('ai-area').classList.add('hidden');
-  document.getElementById('file-preview-area').innerHTML = '';
-  document.getElementById('progress-bar').style.width = '0%';
-  pendingFile = null;
-  document.getElementById('file-input').value = '';
+function goNext(){
+  // currentIdx より後で done なものを探す
+  var next=-1;
+  for(var i=currentIdx+1;i<queue.length;i++){if(queue[i].status==='done'&&queue[i].extracted){next=i;break;}}
+  if(next===-1){for(var i=0;i<currentIdx;i++){if(queue[i].status==='done'&&queue[i].extracted){next=i;break;}}}
+  if(next!==-1){showForm(next);}
+  else if(!processing){document.getElementById('extract-panel').classList.add('hidden');showTab('ledger',document.querySelectorAll('.tab')[1]);}
+  else{document.getElementById('ex-form').classList.add('hidden');document.getElementById('ai-dot').className='dot spin';document.getElementById('ai-txt').textContent='次のファイルを処理中...';}
 }
 
 function addManual(){
-  var item = document.getElementById('m-item').value.trim();
-  if(!item){ alert('品目を入力してください'); return; }
+  var item=document.getElementById('m-item').value.trim();
+  if(!item){alert('品目を入力してください');return;}
   ledger.push({
-    date: document.getElementById('m-date').value,
-    kubetsu: document.getElementById('m-kubetsu').value,
-    item: item,
-    qty: parseInt(document.getElementById('m-qty').value) || 1,
-    price: parseInt(document.getElementById('m-price').value) || 0,
-    address: document.getElementById('m-address').value,
-    name: document.getElementById('m-name').value,
-    payKubetsu: document.getElementById('m-pay-kubetsu').value,
-    torihiki: document.getElementById('m-torihiki').value,
-    payDate: document.getElementById('m-pay-date').value,
-    sellPrice: parseInt(document.getElementById('m-sell-price').value) || 0,
-    payName: document.getElementById('m-pay-name').value,
-    payAddress: document.getElementById('m-pay-address').value
+    date:document.getElementById('m-date').value,
+    kubetsu:document.getElementById('m-kub').value,
+    item:item,
+    qty:parseInt(document.getElementById('m-qty').value)||1,
+    price:parseInt(document.getElementById('m-price').value)||0,
+    address:document.getElementById('m-addr').value,
+    name:document.getElementById('m-name').value,
+    payKubetsu:document.getElementById('m-pkub').value,
+    torihiki:document.getElementById('m-tor').value,
+    payDate:document.getElementById('m-pdate').value,
+    sellPrice:parseInt(document.getElementById('m-sprice').value)||0,
+    payName:document.getElementById('m-pname').value,
+    payAddress:document.getElementById('m-paddr').value
   });
-  updateStats();
-  renderTable();
-  ['m-item','m-address','m-name','m-pay-name','m-pay-address'].forEach(function(id){ document.getElementById(id).value = ''; });
-  ['m-price','m-sell-price'].forEach(function(id){ document.getElementById(id).value = ''; });
-  ['m-pay-kubetsu','m-torihiki','m-pay-date'].forEach(function(id){ document.getElementById(id).value = ''; });
-  document.getElementById('m-qty').value = 1;
-  showTab('ledger', document.querySelectorAll('.tab')[1]);
+  updateStats(); renderTable();
+  ['m-item','m-addr','m-name','m-pname','m-paddr','m-price','m-sprice'].forEach(function(id){document.getElementById(id).value='';});
+  ['m-pkub','m-tor','m-pdate'].forEach(function(id){document.getElementById(id).value='';});
+  document.getElementById('m-qty').value=1;
+  showTab('ledger',document.querySelectorAll('.tab')[1]);
 }
 
 function monthRows(){
   return ledger.filter(function(r){
-    if(!r.date) return false;
-    var parts = r.date.split('-').map(Number);
-    return parts[0] === currentYear && parts[1] === currentMonth;
+    if(!r.date)return false;
+    var p=r.date.split('-').map(Number);
+    return p[0]===currentYear&&p[1]===currentMonth;
   });
 }
-
 function updateStats(){
-  var rows = monthRows();
-  document.getElementById('s-buy').textContent = rows.length;
-  document.getElementById('s-sell').textContent = rows.filter(function(r){ return r.payKubetsu; }).length;
-  document.getElementById('s-buy-total').textContent = '¥' + rows.reduce(function(s,r){ return s + r.price; }, 0).toLocaleString();
-  document.getElementById('s-sell-total').textContent = '¥' + rows.reduce(function(s,r){ return s + (r.sellPrice||0); }, 0).toLocaleString();
-  document.getElementById('count-badge').textContent = currentYear + '年' + currentMonth + '月 ' + rows.length + '件';
+  var rows=monthRows();
+  document.getElementById('s-buy').textContent=rows.length;
+  document.getElementById('s-sell').textContent=rows.filter(function(r){return r.payKubetsu;}).length;
+  document.getElementById('s-buy-total').textContent='¥'+rows.reduce(function(s,r){return s+r.price;},0).toLocaleString();
+  document.getElementById('s-sell-total').textContent='¥'+rows.reduce(function(s,r){return s+(r.sellPrice||0);},0).toLocaleString();
+  document.getElementById('count-badge').textContent=currentYear+'年'+currentMonth+'月 '+rows.length+'件';
 }
-
 function renderTable(){
-  var q = (document.getElementById('search-input') || {}).value;
-  q = q ? q.toLowerCase() : '';
-  var tf = (document.getElementById('type-filter') || {}).value || '';
-  var rows = monthRows().filter(function(r){
-    var mq = !q || [r.item, r.name, r.address, r.payName||''].some(function(s){ return (s||'').toLowerCase().indexOf(q) !== -1; });
-    var mt = !tf || (tf === '受入' ? !r.payKubetsu : !!r.payKubetsu);
-    return mq && mt;
+  var q=((document.getElementById('search-input')||{}).value||'').toLowerCase();
+  var tf=(document.getElementById('type-filter')||{}).value||'';
+  var rows=monthRows().filter(function(r){
+    var mq=!q||[r.item,r.name,r.address,r.payName||''].some(function(s){return (s||'').toLowerCase().indexOf(q)!==-1;});
+    var mt=!tf||(tf==='受入'?!r.payKubetsu:!!r.payKubetsu);
+    return mq&&mt;
   });
-  var tbody = document.getElementById('ledger-body');
-  if(!tbody) return;
-  if(!rows.length){
-    tbody.innerHTML = '<tr><td colspan="14"><div class="empty">この月のデータはありません</div></td></tr>';
-    return;
-  }
-  tbody.innerHTML = rows.map(function(r){
-    var idx = ledger.indexOf(r);
-    return '<tr>' +
-      '<td>' + r.date + '</td>' +
-      '<td><span class="badge badge-buy">' + r.kubetsu + '</span></td>' +
-      '<td style="max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + r.item + '</td>' +
-      '<td style="text-align:center">' + r.qty + '</td>' +
-      '<td style="text-align:right">¥' + r.price.toLocaleString() + '</td>' +
-      '<td>' + (r.address||'—') + '</td>' +
-      '<td>' + (r.name||'—') + '</td>' +
-      '<td>' + (r.payKubetsu ? '<span class="badge badge-sell">'+r.payKubetsu+'</span>' : '—') + '</td>' +
-      '<td>' + (r.torihiki||'—') + '</td>' +
-      '<td>' + (r.payDate||'—') + '</td>' +
-      '<td style="text-align:right">' + (r.sellPrice ? '¥'+r.sellPrice.toLocaleString() : '—') + '</td>' +
-      '<td>' + (r.payName||'—') + '</td>' +
-      '<td>' + (r.payAddress||'—') + '</td>' +
-      '<td><button class="btn btn-sm" style="color:#c0392b;border-color:#e5b4b4" onclick="deleteRow('+idx+')">削除</button></td>' +
+  rows.sort(function(a,b){return (a.date||'').localeCompare(b.date||'');});
+  var tbody=document.getElementById('ledger-body');
+  if(!tbody)return;
+  if(!rows.length){tbody.innerHTML='<tr><td colspan="14"><div class="empty">この月のデータはありません</div></td></tr>';return;}
+  tbody.innerHTML=rows.map(function(r){
+    var idx=ledger.indexOf(r); // ledger配列上の実インデックス（ソート後でも正確）
+    return '<tr>'+
+      '<td>'+r.date+'</td>'+
+      '<td><span class="badge badge-buy">'+r.kubetsu+'</span></td>'+
+      '<td style="max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+r.item+'</td>'+
+      '<td style="text-align:center">'+r.qty+'</td>'+
+      '<td style="text-align:right">¥'+r.price.toLocaleString()+'</td>'+
+      '<td>'+(r.address||'—')+'</td>'+
+      '<td>'+(r.name||'—')+'</td>'+
+      '<td>'+(r.payKubetsu?'<span class="badge badge-sell">'+r.payKubetsu+'</span>':'—')+'</td>'+
+      '<td>'+(r.torihiki||'—')+'</td>'+
+      '<td>'+(r.payDate||'—')+'</td>'+
+      '<td style="text-align:right">'+(r.sellPrice?'¥'+r.sellPrice.toLocaleString():'—')+'</td>'+
+      '<td>'+(r.payName||'—')+'</td>'+
+      '<td>'+(r.payAddress||'—')+'</td>'+
+      '<td><button class="btn btn-sm" style="color:#c0392b;border-color:#e5b4b4" onclick="deleteRow('+idx+')">削除</button></td>'+
       '</tr>';
   }).join('');
 }
-
-function deleteRow(idx){
-  if(!confirm('この記録を削除しますか？')) return;
-  ledger.splice(idx, 1);
-  updateStats();
-  renderTable();
-}
+function deleteRow(idx){if(!confirm('削除しますか？'))return;ledger.splice(idx,1);updateStats();renderTable();}
 
 function exportExcel(){
-  var rows = monthRows();
-  if(!rows.length){ alert('この月のデータがありません'); return; }
-  var header = ['受入_年月日','受入_区別','受入_品目','受入_数量','受入_代価(円)','受入_住所','受入_氏名','払出_区別','取引種別','払出_年月日','売上(円)','払出_氏名','払出_住所'];
-  var data = [header].concat(rows.map(function(r){
-    return [r.date, r.kubetsu, r.item, r.qty, r.price, r.address, r.name,
-            r.payKubetsu||'', r.torihiki||'', r.payDate||'', r.sellPrice||'', r.payName||'', r.payAddress||''];
+  var rows=monthRows();
+  if(!rows.length){alert('この月のデータがありません');return;}
+  rows.sort(function(a,b){return (a.date||'').localeCompare(b.date||'');});
+  var header=['受入_年月日','受入_区別','受入_品目','受入_数量','受入_代価(円)','受入_住所','受入_氏名','払出_区別','取引種別','払出_年月日','売上(円)','払出_氏名','払出_住所'];
+  var data=[header].concat(rows.map(function(r){
+    return[r.date,r.kubetsu,r.item,r.qty,r.price,r.address,r.name,r.payKubetsu||'',r.torihiki||'',r.payDate||'',r.sellPrice||'',r.payName||'',r.payAddress||''];
   }));
-  var wb = XLSX.utils.book_new();
-  var ws = XLSX.utils.aoa_to_sheet(data);
-  ws['!cols'] = [10,14,28,6,12,18,16,14,12,10,10,16,18].map(function(w){ return {wch:w}; });
-  XLSX.utils.book_append_sheet(wb, ws, currentYear+'年'+currentMonth+'月');
-  XLSX.writeFile(wb, '古物台帳_' + currentYear + '年' + currentMonth + '月.xlsx');
+  var wb=XLSX.utils.book_new();
+  var ws=XLSX.utils.aoa_to_sheet(data);
+  ws['!cols']=[10,14,28,6,12,18,16,14,12,10,10,16,18].map(function(w){return{wch:w};});
+  XLSX.utils.book_append_sheet(wb,ws,currentYear+'年'+currentMonth+'月');
+  XLSX.writeFile(wb,'古物台帳_'+currentYear+'年'+currentMonth+'月.xlsx');
 }
 
-function fileToBase64(file){
-  return new Promise(function(res, rej){
-    var r = new FileReader();
-    r.onload = function(){ res(r.result.split(',')[1]); };
-    r.onerror = rej;
-    r.readAsDataURL(file);
-  });
-}
+function saveApiKey(){apiKey=document.getElementById('api-key-input').value.trim();if(apiKey)alert('APIキーを設定しました');}
+function fileToBase64(file){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(r.result.split(',')[1]);};r.onerror=rej;r.readAsDataURL(file);});}
 </script>
 </body>
 </html>
